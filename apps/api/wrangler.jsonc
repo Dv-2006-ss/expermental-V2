@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "exampulse-v2-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Replace placeholder database_id with your real Cloudflare D1 ID before deploying
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "exampulse-v2-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "exampulse-v2-files"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ATTEMPT_CLOCK",
+        "class_name": "AttemptClock"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["AttemptClock"]
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

@@ -9,5 +9,11 @@
   "scripts": {
     "dev": "pnpm --parallel --filter ./apps/* dev",
     "typecheck": "pnpm -r typecheck"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
   }
 }
