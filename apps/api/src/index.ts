@@ -12,11 +12,28 @@ import { healthCheck } from "./db/schema";
 export interface Env {
   DB: D1Database;
   BUCKET: R2Bucket;
-  ATTEMPT_CLOCK: DurableObjectNamespace;
+  ATTEMPT_CLOCK: DurableObjectNamespace<AttemptClock>;
   AI: Ai;
 }
 
-export class AttemptClock extends DurableObject {}
+export class AttemptClock extends DurableObject {
+  async tick(): Promise<{ time: string; elapsedMs: number; counter: number }> {
+    const now = Date.now();
+    let startTime = await this.ctx.storage.get<number>("startTime");
+    if (startTime === undefined) {
+      startTime = now;
+      await this.ctx.storage.put("startTime", startTime);
+    }
+    const prev = (await this.ctx.storage.get<number>("counter")) ?? 0;
+    const counter = prev + 1;
+    await this.ctx.storage.put("counter", counter);
+    return {
+      time: new Date(now).toISOString(),
+      elapsedMs: now - startTime,
+      counter,
+    };
+  }
+}
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -65,6 +82,13 @@ app.get("/db-test", async (c) => {
     .limit(20);
 
   return c.json({ ok: true, rows });
+});
+
+app.get("/do-test/:id", async (c) => {
+  const id = c.req.param("id");
+  const stub = c.env.ATTEMPT_CLOCK.get(c.env.ATTEMPT_CLOCK.idFromName(id));
+  const state = await stub.tick();
+  return c.json({ ok: true, id, ...state });
 });
 
 export default app;
