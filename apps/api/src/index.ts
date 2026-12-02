@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import { desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import {
   DbTestRequestSchema,
   EchoRequestSchema,
@@ -37,6 +38,8 @@ export class AttemptClock extends DurableObject {
 }
 
 const app = new Hono<{ Bindings: Env }>();
+
+app.use("*", cors());
 
 app.get("/health", (c) => {
   const payload: HealthResponse = {

@@ -4,6 +4,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "dev": "vite dev --port 5173",
+    "build": "vite build",
+    "typecheck": "svelte-kit sync && tsc --noEmit"
+  },
+  "dependencies": {
+    "@exampulse/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-cloudflare": "8.0.3",
+    "@sveltejs/kit": "3.3.1",
+    "@tailwindcss/vite": "4.3.5",
+    "svelte": "5.57.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.8"
   }
 }

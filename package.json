@@ -14,6 +14,9 @@
     "onlyBuiltDependencies": [
       "esbuild",
       "workerd"
-    ]
+    ],
+    "overrides": {
+      "@cloudflare/vite-plugin": "1.70.0"
+    }
   }
 }
