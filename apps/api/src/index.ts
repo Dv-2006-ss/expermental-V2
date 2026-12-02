@@ -14,6 +14,7 @@ export interface Env {
   BUCKET: R2Bucket;
   ATTEMPT_CLOCK: DurableObjectNamespace<AttemptClock>;
   AI: Ai;
+  AI_MODEL: string;
 }
 
 export class AttemptClock extends DurableObject {
@@ -111,6 +112,18 @@ app.get("/r2-test", async (c) => {
   }
   const content = await obj.text();
   return c.json({ ok: true, key: obj.key, size: obj.size, content });
+});
+
+app.get("/ai-test", async (c) => {
+  const response = await c.env.AI.run(
+    c.env.AI_MODEL as keyof AiModels,
+    {
+      messages: [
+        { role: "user", content: "Write one MCQ about stacks, JSON only" },
+      ],
+    },
+  );
+  return c.json(response);
 });
 
 export default app;
