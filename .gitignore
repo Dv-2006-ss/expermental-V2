@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+.svelte-kit/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.dev.vars.example
+*.tsbuildinfo
+
+# AI agents & IDE tooling
+.gravitas/
+.agents/
+.claude/
+.cursor/
+.vscode/
+.idea/
+AGENTS.md
+CLAUDE.md
+skills-lock.json
