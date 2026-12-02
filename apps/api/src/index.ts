@@ -91,4 +91,26 @@ app.get("/do-test/:id", async (c) => {
   return c.json({ ok: true, id, ...state });
 });
 
+const R2_TEST_KEY = "r2-test.txt";
+
+app.put("/r2-test", async (c) => {
+  const body = await c.req.text();
+  if (!body) {
+    return c.json({ ok: false, error: "Empty body" }, 400);
+  }
+  await c.env.BUCKET.put(R2_TEST_KEY, body, {
+    httpMetadata: { contentType: "text/plain; charset=utf-8" },
+  });
+  return c.json({ ok: true, key: R2_TEST_KEY, bytes: body.length });
+});
+
+app.get("/r2-test", async (c) => {
+  const obj = await c.env.BUCKET.get(R2_TEST_KEY);
+  if (!obj) {
+    return c.json({ ok: false, error: "Not found" }, 404);
+  }
+  const content = await obj.text();
+  return c.json({ ok: true, key: obj.key, size: obj.size, content });
+});
+
 export default app;
